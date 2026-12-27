@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: job_postings
+    description: "Cleaned and selected job postings records sourced from raw.job_postings."
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: job_id
+        description: "Unique identifier for each job posting."
+        tests:
+          - not_null
+          - unique
+
+      - name: job_title
+        description: "Title of the job position."
+        tests:
+          - not_null
+
+      - name: company_name
+        description: "Name of the company offering the job."
+
+      - name: job_location
+        description: "Location where the job is based."
+
+      - name: job_via
+        description: "Platform or source where the job posting was listed."
+
+      - name: job_schedule_type
+        description: "Employment schedule type (e.g., Full-time, Part-time, Contractor)."
+
+      - name: job_work_from_home
+        description: "Boolean flag indicating whether the job allows remote work."
+
+      - name: search_date
+        description: "Date when the job posting was retrieved."
+
+      - name: search_term
+        description: "Search keyword used to retrieve the job posting."
+
+
+  - name: job_location
+    description: "Top 10 job locations ranked by total number of job postings."
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: job_location
+        description: "Location where the job is based."
+        tests:
+          - not_null
+
+      - name: postings
+        description: "Total number of job postings in the location."
+        tests:
+          - not_null
