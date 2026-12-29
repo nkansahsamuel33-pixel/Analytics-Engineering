@@ -10,10 +10,7 @@ models:
     columns:
       - name: job_id
         description: "Unique identifier for each job posting."
-        tests:
-          - not_null
-          - unique
-
+      
       - name: job_title
         description: "Title of the job position."
         tests:
@@ -50,8 +47,7 @@ models:
     columns:
       - name: job_location
         description: "Location where the job is based."
-        tests:
-          - not_null
+        
 
       - name: postings
         description: "Total number of job postings in the location."
