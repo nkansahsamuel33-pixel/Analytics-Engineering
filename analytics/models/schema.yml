@@ -57,3 +57,25 @@ models:
         description: "Total number of job postings in the location."
         tests:
           - not_null
+
+  - name: jobs_per_month
+    description: "Total number of job postings per month for each search term."
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: month
+        description: "Month of the job postings."
+        tests:
+          - not_null
+
+      - name: role
+        description: "Search term used to retrieve the job posting."
+        tests:
+          - not_null
+
+      - name: postings
+        description: "Total number of job postings for the given month and role."
+        tests:
+          - not_null
